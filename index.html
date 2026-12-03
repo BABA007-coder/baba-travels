@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BABA TRAVELS | Car Rental & Wedding Cars (Since 2010)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="logo-box">
+      <img src="TRAVELS.png" alt="Baba Travels Logo" class="logo-img">
+      <div>
+        <h1>BABA TRAVELS</h1>
+        <span>Trusted Since 2010</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#fleet">Our Cars</a>
+      <a href="#calculator">Fare Calculator</a>
+      <a href="#packages">Packages</a>
+      <a href="#booking" class="btn-nav">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Since 2010 • 24x7 Service</span>
+      <h2>Reliable Cars for Weddings, Tours & Outstation Trips</h2>
+      <p>Scorpio, Thar, Innova, Ertiga, and Verna — Well-maintained cars with experienced drivers.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">Book a Car</a>
+        <a href="https://wa.me/918960853144?text=Hello%20Baba%20Travels,%20I%20would%20like%20to%20inquire%20about%20car%20booking." target="_blank" class="btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Booking Form -->
+  <section id="booking" class="booking-section">
+    <div class="container">
+      <h3><i class="fas fa-car"></i> Instant Car Booking Enquiry</h3>
+      <form id="bookingForm" class="booking-form">
+        <div class="form-group">
+          <label>Trip Type</label>
+          <select id="tripType" required>
+            <option value="Wedding / Event">Wedding / Event</option>
+            <option value="Outstation Tour">Outstation Tour</option>
+            <option value="Local / City Ride">Local / City Ride</option>
+            <option value="Airport / Station Transfer">Airport / Station Transfer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Select Car</label>
+          <select id="carSelect" required>
+            <option value="Mahindra Scorpio">Mahindra Scorpio</option>
+            <option value="Mahindra Thar">Mahindra Thar (Wedding Special)</option>
+            <option value="Toyota Innova">Toyota Innova</option>
+            <option value="Maruti Ertiga">Maruti Ertiga</option>
+            <option value="Hyundai Verna">Hyundai Verna</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pickup Location</label>
+          <input type="text" id="pickup" placeholder="Enter pickup city/place" required>
+        </div>
+        <div class="form-group">
+          <label>Drop Location</label>
+          <input type="text" id="drop" placeholder="Enter destination" required>
+        </div>
+        <div class="form-group">
+          <label>Travel Date</label>
+          <input type="date" id="travelDate" required>
+        </div>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="customerName" placeholder="Enter your name" required>
+        </div>
+        <button type="submit" class="btn-submit">
+          <i class="fab fa-whatsapp"></i> Send Booking on WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Our Fleet (Cars List) -->
+  <section id="fleet" class="fleet-section">
+    <div class="container">
+      <h2 class="section-title">Our Fleet</h2>
+      <h4 class="section-subtitle"> <p>Choose the right car for your journey and budget</p>
+        <br>
+        These prices are only for Tour. for Wedding, Vocasion, Outstation, and Local City Rides are different charges . Please contact us for exact rates.
+      </h4>
+
+      <!-- Filter Buttons -->
+      <div class="filter-btns">
+        <button class="filter-btn active" onclick="filterCars('all', this)">All Cars</button>
+        <button class="filter-btn" onclick="filterCars('wedding', this)">Wedding Special</button>
+        <button class="filter-btn" onclick="filterCars('family', this)">Family & Tour</button>
+      </div>
+
+      <!-- Cars Grid (Update rates here anytime) -->
+      <div class="cars-grid" id="carsGrid">
+
+        <!-- Car 1: Scorpio -->
+        <div class="car-card" data-category="wedding family">
+          <img src="WhatsApp Image 2026-12-03 at 9.47.29 PM.jpeg" alt="Mahindra Scorpio" onerror="this.src='https://placehold.co/600x400?text=Scorpio'">
+          <div class="car-info">
+            <span class="tag">Popular SUV</span>
+            <h4>Mahindra Scorpio</h4>
+            <p class="specs">7+1 Seater • AC • Diesel</p>
+            <div class="rate-box">
+              <span class="price">₹16 / km</span>
+              <span class="min-km">Min. 250 km/day</span>
+            </div>
+            <button onclick="bookSpecificCar('Mahindra Scorpio')" class="btn-card">
+              <i class="fab fa-whatsapp"></i> Book Scorpio
+            </button>
+          </div>
+        </div>
+
+        <!-- Car 2: Thar -->
+        <div class="car-card" data-category="wedding">
+          <img src="WhatsApp Image 2026-12-03 at 9.47.37 PM.jpeg" alt="Mahindra Thar" onerror="this.src='https://placehold.co/600x400?text=Thar'">
+          <div class="car-info">
+            <span class="tag wedding-tag">Wedding Entry</span>
+            <h4>Mahindra Thar</h4>
+            <p class="specs">4 Seater • AC • 4x4</p>
+            <div class="rate-box">
+              <span class="price">20 / Km</span>
+              <span class="min-km">Wedding / Event Package</span>
+            </div>
+            <button onclick="bookSpecificCar('Mahindra Thar')" class="btn-card">
+              <i class="fab fa-whatsapp"></i> Book Thar
+            </button>
+          </div>
+        </div>
+
+        <!-- Car 3: Innova -->
+        <div class="car-card" data-category="family">
+          <img src="WhatsApp Image 2026-12-03 at 9.47.26 PM.jpeg" alt="Toyota Innova" onerror="this.src='https://placehold.co/600x400?text=Innova'">
+          <div class="car-info">
+            <span class="tag">Comfort Tour</span>
+            <h4>Toyota Innova</h4>
+            <p class="specs">7+1 Seater • Dual AC • Diesel</p>
+            <div class="rate-box">
+              <span class="price">₹19 to 20 / km</span>
+              <span class="min-km">Min. 250 km/day </span>
+            </div>
+            <button onclick="bookSpecificCar('Toyota Innova')" class="btn-card">
+              <i class="fab fa-whatsapp"></i> Book Innova
+            </button>
+          </div>
+        </div>
+
+        <!-- Car 4: Ertiga -->
+        <div class="car-card" data-category="family">
+          <img src="WhatsApp Image 2026-12-03 at 9.47.33 PM.jpeg" alt="Maruti Ertiga" onerror="this.src='https://placehold.co/600x400?text=Ertiga'">
+          <div class="car-info">
+            <span class="tag">Budget Friendly</span>
+            <h4>Maruti Ertiga</h4>
+            <p class="specs">6+1 Seater • AC • Petrol/CNG</p>
+            <div class="rate-box">
+              <span class="price">₹14 / km</span>
+              <span class="min-km">Min. 250 km/day</span>
+            </div>
+            <button onclick="bookSpecificCar('Maruti Ertiga')" class="btn-card">
+              <i class="fab fa-whatsapp"></i> Book Ertiga
+            </button>
+          </div>
+        </div>
+
+        <!-- Car 5: Verna -->
+        <div class="car-card" data-category="wedding">
+          <img src="WhatsApp Image 2026-12-03 at 9.47.31 PM (1).jpeg" alt="Hyundai Verna" onerror="this.src='https://placehold.co/600x400?text=Verna'">
+          <div class="car-info">
+            <span class="tag wedding-tag">Luxury Sedan</span>
+            <h4>Hyundai Verna</h4>
+            <p class="specs">4+1 Seater • AC • Sedan</p>
+            <div class="rate-box">
+              <span class="price">₹14 / km</span>
+              <span class="min-km">Wedding & VIP Travel</span>
+            </div>
+            <button onclick="bookSpecificCar('Hyundai Verna')" class="btn-card">
+              <i class="fab fa-whatsapp"></i> Book Verna
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Fare Calculator -->
+  <section id="calculator" class="calc-section">
+    <div class="container">
+      <div class="calc-box">
+        <h3><i class="fas fa-calculator"></i> Estimated Fare Calculator</h3>
+        <p>Enter your total distance (KM) to check an approximate fare:</p>
+        <div class="calc-inputs">
+          <select id="calcCar">
+            <option value="13">Maruti Ertiga (₹13/km)</option>
+            <option value="14">Hyundai Verna (₹14/km)</option>
+            <option value="16" selected>Mahindra Scorpio (₹16/km)</option>
+            <option value="18">Toyota Innova (₹18/km)</option>
+          </select>
+          <input type="number" id="calcKm" placeholder="Total KM (e.g. 300)" min="1">
+          <button onclick="calculateFare()" class="btn-primary">Calculate</button>
+        </div>
+        <div id="calcResult" class="calc-result"></div>
+        <small>*Note: Toll tax, parking, and state taxes are extra as applicable.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Packages -->
+  <section id="packages" class="packages-section">
+    <div class="container">
+      <h2 class="section-title">Special Booking Packages</h2>
+      <div class="packages-grid">
+        <div class="pkg-card">
+          <i class="fas fa-ring pkg-icon"></i>
+          <h4>Wedding & Event Package</h4>
+          <p>Thar, Verna, or Scorpio for groom entry and wedding events with decoration options.</p>
+          <a href="https://wa.me/918960853144?text=Hello%20Baba%20Travels,%20I%20would%20like%20to%20know%20the%20Wedding%20Car%20Package%20rates." target="_blank" class="pkg-link">Inquire Now →</a>
+        </div>
+        <div class="pkg-card">
+          <i class="fas fa-mountain-sun pkg-icon"></i>
+          <h4>Outstation & Tour Package</h4>
+          <p>Multi-day family tours, pilgrimage trips, and weekend getaways across cities.</p>
+          <a href="https://wa.me/918960853144?text=Hello%20Baba%20Travels,%20I%20need%20a%20car%20for%20an%20Outstation%20Tour." target="_blank" class="pkg-link">Inquire Now →</a>
+        </div>
+        <div class="pkg-card">
+          <i class="fas fa-plane-departure pkg-icon"></i>
+          <h4>Airport & Station Transfer</h4>
+          <p>24/7 punctual pickup and drop service with courteous, experienced drivers.</p>
+          <a href="https://wa.me/918960853144?text=Hello%20Baba%20Travels,%20I%20need%20a%20pickup/drop%20car." target="_blank" class="pkg-link">Inquire Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <h3>BABA TRAVELS</h3>
+        <p>Serving Happy Customers Since 2010</p>
+        <p><i class="fas fa-phone"></i> +91 89608 53144</p>
+      </div>
+      <div class="footer-btns">
+        <a href="tel:+918960853144" class="btn-call"><i class="fas fa-phone"></i> Call Now</a>
+        <a href="https://wa.me/918960853144" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+    <p class="copyright">© 2026 BABA TRAVELS. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/918960853144?text=Hello%20Baba%20Travels,%20I%20want%20to%20book%20a%20car." class="float-wa" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
